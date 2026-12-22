@@ -1,0 +1,657 @@
+/* Revive -  Home page
+
+/* 1 . main colours and fonts */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #F4EDE2;
+    color: #292725;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #722B36;
+    margin: 0 0 10px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 51px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #777D5B;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+main {
+max-width: 1320px;
+margin: auto;
+    padding: 38px 48px 65px;
+    min-height: 75vh;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #722B36;
+    margin-bottom: 12px;
+}
+
+/* 2. NAVIGATION AND BUTTONS */
+
+.site-header {
+    background: #fffaf3;
+    border-bottom: 1px solid #e4d7cc;
+}
+
+.nav-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    color: #722B36;
+    font-size: 43px;
+    letter-spacing: -3px;
+    line-height: .9;
+}
+
+.logo small {
+    display: block;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-top: 9px;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+
+nav a:hover, nav a.current {
+    color: #722B36;
+    border-bottom-color: #722B36;
+}
+
+.button, .header-button{
+    display: inline-block;
+    background: #7B0D1E;
+    border: 1px solid #7B0D1E;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 19px;
+    text-align: center;
+}
+.button:hover, .header-button:hover {
+    background: #9F2042;
+    border-color: #9F2042;
+}
+
+.secondary {
+    background: transparent;
+    color: #722B36;
+    border-color: #722B36;
+}
+
+.secondary:hover {
+    background: #F8E5EE;
+    color: #722B36;
+}
+
+.text-link {
+    background:none;
+    border: none;
+    color: #722B36;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0;
+}
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.round {
+    background: #fffaf3;
+    color: #722B36;
+    border: 1px solid #ddc8c6;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.round:hover {
+    background: #F8E5EE;
+}
+
+/* 3. HOME AND DISCOVER */
+hero {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    min-height: 332px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ead6d6;
+}
+
+.hero-copy {
+    padding: 42px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero h1 {
+    font-size: 54px;
+    letter-spacing: -1.6px;
+    margin-bottom: 16px;
+}
+
+.hero h1 span {
+    color: #9F2042;
+}
+
+.hero-copy > p:not(.eyebrow) {
+    max-width: 465px;
+    font-size: 14px;
+    color: #51403f;
+}
+
+.hero-photo {
+    position: relative;
+    min-height: 340px;
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    object-position: center 22%;
+}
+
+.photo-label {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    color: white;
+    text-shadow: 0 1px 5px #292725;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.discover-heading {
+    margin-top: 43px;
+    align-items: flex-end;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #fffaf3;
+    border: 1px solid #d9c8bd;
+    border-radius: 30px;
+    width: 300px;
+    padding: 5px 15px;
+}
+.search span {
+    font-size: 25px;
+    color: #722B36;
+    line-height: 1;
+}
+
+.search input {
+    background: none;
+    border: 0;
+    padding: 7px 0;
+    margin: 0;
+    font-size: 13px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.filter {
+    border: 1px solid #d7c6bb;
+    border-radius: 25px;
+    color: #53433c;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 18px;
+}
+
+.filter:hover, .filter.active {
+    background: #722B36;
+    color: white;
+    border-color: #722B36;
+}
+
+.outfit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 23px;
+}
+.outfit-card {
+    min-width: 0;
+}
+
+.card-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #eadcd1;
+}
+
+.save-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 37px;
+    height: 37px;
+    border: none;
+    border-radius: 50%;
+    color: #722B36;
+    background: #fffaf3;
+    font-size: 20px;
+    box-shadow: 0 2px 6px #00000018;
+    line-height: 1;
+}
+
+.save-icon.saved {
+    color: white;
+    background: #722B36;
+}
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 3px 4px;
+}
+
+.card-info h3 {
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #292725;
+    margin: 0 0 4px;
+}
+.author {
+    border: 0;
+    background: none;
+    color: #72655f;
+    padding: 0;
+    font-size: 12px;
+    text-align: left;
+}
+
+.author:hover {
+    text-decoration: underline;
+}
+
+.like-icon {
+    border: 0;
+    background: none;
+    color: #722B36;
+    font-size: 24px;
+    padding: 0;
+}
+
+.like-icon.liked {
+    color: #9F2042;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 10px;
+    color: #5a6043;
+    background: #e2e4d5;
+    border-radius: 20px;
+    padding: 3px 9px;
+}
+/* 4. CLOSET AND DRESSING ROOM */
+
+.clothing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.mini-outfit {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+}
+
+.mini-outfit {
+    background: #eadcd1;
+    border-radius: 9px;
+    padding: 6px;
+    overflow: hidden;
+}
+
+.mini-outfit img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #f4ede2;
+    border-radius: 4px;
+}
+
+.empty {
+    padding: 25px 13px;
+    text-align: center;
+    color: #72655f;
+    grid-column: 1 / -1;
+    align-self: center;
+}
+
+.empty h3 {
+    color: #722B36;
+}
+
+/* 5. FORMS, MESSAGES AND FOOTER */
+
+dialog {
+    background: #fffaf3;
+    color: #292725;
+    border: 1px solid #e4d7cc;
+    border-radius: 12px;
+    padding: 30px;
+    width: 480px;
+    max-width: calc(100% - 25px);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background: #29272588;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 8px;
+    background: none;
+    border: 0;
+    font-size: 27px;
+    color: #722B36;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #d9c8bd;
+    border-radius: 6px;
+    padding: 10px;
+    background: #fffcf8;
+    color: #292725;
+    margin-top: 6px;
+}
+
+.search {
+    margin: 0;
+}
+
+.detail-image {
+    max-height: 360px;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 7px;
+    margin: 0 0 15px;
+}
+
+#message {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 90vw;
+    background: #3D1308;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    z-index: 20;
+}
+
+footer {
+    border-top: 1px solid #e4d7cc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 48px;
+    color: #68615c;
+    font-size: 12px;
+}
+
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #722B36;
+    letter-spacing: -1px;
+}
+
+/* 6. RESPONSIVE DESIGN  */
+
+@media (max-width: 950px) {
+    main {
+        padding: 28px 25px 45px;
+    }
+
+    .nav-container {
+        padding: 16px 25px;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-copy {
+        padding: 30px;
+    }
+
+    .outfit-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 650px) {
+    main {
+        padding: 20px 15px 40px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        padding: 16px 12px 8px;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 17px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-photo {
+        min-height: 240px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .outfit-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .clothing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    footer {
+        padding: 20px 15px;
+        flex-wrap: wrap;
+    }
+}
+
+.post-image {
+    cursor: pointer;
+}
+
+.post-image > img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.post-image:hover {
+    opacity: .94;
+}
+
+.outfit-card > img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.save-icon {
+    display: grid;
+    place-items: center;
+}
