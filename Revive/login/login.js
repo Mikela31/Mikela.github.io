@@ -36,6 +36,6 @@ event.preventDefault();
 
 // The browser validates the input fields
     if (form.checkValidity()){
-        window.location.href = "HTMLModElement.html"
+        window.location.href = "../home/home.html";
     }
 })
