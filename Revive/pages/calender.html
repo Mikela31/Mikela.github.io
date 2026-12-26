@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar | Revive</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../styles/calendar.css">
+<script src="../js/calendar.js" defer></script>
+</head>
+<body data-page="calendar">
+    <!-- The same navigation appears on every page. -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a class="logo" href="home.html">revive<span>.</span><small>REDISCOVER WHAT YOU OWN.</small></a>
+            <nav aria-label="Main navigation">
+            <a href="home.html" class="">Home</a>
+            <a href="closet.html" class="">My Closet</a>
+            <a href="calendar.html" class="current" aria-current="page">Calendar</a>
+            <a href="profile.html" class="">My Profile</a>
+            </nav>
+            <a class="header-button" href="dressing.html">+ Create outfit</a>
+        </div>
+    </header>
+    <main>
+        
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR PERSONAL STYLE DIARY</p>
+        <h1>Outfit calendar</h1>
+        <p>Remember what you wore and plan what to wear next.</p>
+    </div>
+    <button class="button" onclick="openEntry()">+ Add outfit</button>
+</section>
+
+<div class="calendar-layout">
+<section class="panel calendar-panel">
+    <div class="calendar-toolbar">
+        <div class="actions">
+            <button class="round" onclick="changeMonth(-1)" aria-label="Previous period">
+            </button>
+            <h2 id="month-label">
+            </h2>
+            <button class="round" onclick="changeMonth(1)" aria-label="Next period">
+            </button>
+        </div>
+        
+        <div class="filters">
+            <button id="month-view" class="filter active" onclick="setView('month')">Month</button>
+            <button id="week-view" class="filter" onclick="setView('week')">Week</button>
+        </div>
+    </div>
+
+    <div class="weekdays">
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+        <span>Sun</span>
+    </div>
+    <div id="calendar-grid" class="calendar-grid"></div>
+
+</section>
+<aside class="panel diary-panel">
+    <p class="eyebrow">DAILY OUTFIT</p>
+    <h2 id="selected-date"></h2>
+    <div id="daily-outfit"></div>
+</aside>
+</div>
+
+<dialog id="entry-dialog">
+    <button class="close" onclick="closeDialog('entry-dialog')" aria-label="Close"></button>
+    <form id="entry-form">
+        <h2>Add daily outfit</h2>
+        <p id="entry-date"></p>
+        <label>Outfit name<input id="entry-name" placeholder="e.g. A day in Valletta" required>
+        </label>
+    <label>Upload a photo<input id="entry-photo" type="file" accept="image/*"></label>
+    <label>Or choose a created outfit<select id="entry-created">
+        <option value="">Select an outfit</option>
+    </select>
+</label>
+
+<div id="entry-preview" class="entry-preview"></div>
+<label class="check">
+    <input type="checkbox" id="entry-publish"> Publish to my profile</label>
+<div class="actions">
+    <button class="button" type="submit">Save to calendar</button>
+    <button class="button secondary" type="button" onclick="closeDialog('entry-dialog')">Cancel</button>
+</div>
+</form>
+</dialog>
+
+    </main>
+    <footer>
+        <a class="footer-logo" href="home.html">revive.</a>
+        <span>Rediscover what you own.</span>
+        <span>© Revive</span>
+    </footer>
+    <div id="message" role="status" aria-live="polite"></div>
+</body>
+</html>
