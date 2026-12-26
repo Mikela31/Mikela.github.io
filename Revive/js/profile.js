@@ -1,4 +1,7 @@
-// not real data and browser stores data awn
+/* REVIVE - PROFILE PAGE
+   This JavaScript file only controls profile.html. */
+
+// 1. SAMPLE DATA AND BROWSER STORAGE
 
 const examplePosts = [
     { id: "p1", name: "Coffee date", author: "Sofia", style: "Vintage", images: ["images/outfit-1.jpg"] },
@@ -12,55 +15,57 @@ const examplePosts = [
 ];
 
 // localStorage saves information in the browser, even after refreshing.
-function loadData(key, defultValue) {
+function loadData(key, defaultValue) {
     const saved = localStorage.getItem("revive-" + key);
     if (saved) {
         return JSON.parse(saved);
-        }
+    }
     return defaultValue;
 }
 
 function saveData(key, value) {
-try {
-    localStorage.setItem("revive-" + key, JSON.stringify(value));
+    try {
+        localStorage.setItem("revive-" + key, JSON.stringify(value));
         return true;
-        } catch (error){
-            showMessage("Broser storage is full or unavailable. Try a smaller image. ")
-            return false;
-        }
+    } catch (error) {
+        showMessage("Browser storage is full or unavailable. Try a smaller image.");
+        return false;
+    }
 }
 
 let favourites = loadData("favourites", []);
 let createdOutfits = loadData("created", []);
 let calendarEntries = loadData("calendar", []);
-let profile = loadData("profile",
-    { name: "My profile", bio: "Rediscovering my style, one outfit at a time.", avatar: "", private: false 
-    });
+let profile = loadData("profile", { name: "My profile", bio: "Rediscovering my style, one outfit at a time.", avatar: "", private: false });
 
-// OTHER FUNCTIONS
-
-//selecting an html thungy by its id
+// 2. HELPER FUNCT
+// A shortcut for selecting an HTML element by its ID.
 function element(id) {
     return document.getElementById(id);
 }
 
-// Keeping information put in safe when showing them in html 
-function safe(value) {
-    const div = document.createElement("div");
-    div.textContent = value;
-    return div.innerHTML.replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+
+
+function showMessage(message) {
+    element("message").textContent = message;
+    element("message").style.display = "block";
+    setTimeout(function () {
+        element("message").style.display = "none";
+    }, 3500);
+}
+
+function closeDialog(id) {
+    element(id).close();
 }
 
 // read the uploaded picture so it can show in the profile and be saved in the localStorage
-// resize large photos to save browser storage space
+// Resize large photos to save browser storage space
 function readPhoto(file, callback) {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
         showMessage("Please choose an image file.");
         return;
     }
-
-    //this was super confusing to figure out.....
     const reader = new FileReader();
     reader.onload = function () {
         const image = new Image();
@@ -104,6 +109,7 @@ function allPosts() {
     }
     return posts.concat(examplePosts);
 }
+
 function findPost(id) {
     return allPosts().find(function (post) { return post.id === id; });
 }
@@ -125,7 +131,7 @@ function removeCreated(id) {
     }
 }
 
-//PROFILE FUNCTIONS
+// 3. MY PROFILE
 
 let activeTab = "posts";
 let newAvatar = "";
@@ -133,35 +139,36 @@ let newAvatar = "";
 function renderProfile() {
     element("profile-name").textContent = profile.name;
     element("profile-bio").textContent = profile.bio;
+
     element("profile-avatar").textContent = profile.name.charAt(0).toUpperCase();
 
-    if (profile.avatar) 
-        element("profile-avatar").innerHTML = '<img src="' + profile.avatar + '" alt="Profile photo">';
+    if (profile.avatar) element("profile-avatar").innerHTML = '<img src="' + profile.avatar + '" alt="Profile photo">';
     const published = calendarEntries.filter(function (entry) { return entry.published; });
 
     element("profile-stats").textContent = published.length + " posts · " + favourites.length + " saved · " + createdOutfits.length + " created";
     element("profile-folder").hidden = activeTab !== "saved";
-
     let html = "";
+
     if (activeTab === "posts") {
         element("profile-section-title").textContent = "My posts";
+
         for (let entry of published) {
             html += '<article class="outfit-card">' + photoMarkup(entry.images, entry.name) + '<div class="card-info"><h3>' + safe(entry.name) + '</h3><button class="text-link" onclick="unpublish(\'' + entry.date + '\')">Unpublish</button></div></article>';
         }
         element("profile-grid").innerHTML = html || '<div class="empty"><h3>No published outfits yet</h3><p>Share a daily outfit from your calendar.</p><a class="button" href="calendar.html">Open calendar</a></div>';
     } 
-    
     else if (activeTab === "saved") {
         element("profile-section-title").textContent = "Saved outfits";
         const folder = element("profile-folder").value;
-            for (let favourite of favourites) {
-                const post = findPost(favourite.id);
-                if (post && (folder === "All folders" || folder === favourite.folder)) {
-                    html += '<article class="outfit-card">' + photoMarkup(post.images, post.name) + '<div class="card-info"><h3>' + safe(post.name) + '</h3><button class="text-link" onclick="removeFavourite(\'' + post.id + '\')">Remove</button></div><span class="tag">' + safe(favourite.folder) + '</span></article>';
-                }
+        for (let favourite of favourites) {
+            const post = findPost(favourite.id);
+            if (post && (folder === "All folders" || folder === favourite.folder)) {
+                html += '<article class="outfit-card">' + photoMarkup(post.images, post.name) + '<div class="card-info"><h3>' + safe(post.name) + '</h3><button class="text-link" onclick="removeFavourite(\'' + post.id + '\')">Remove</button></div><span class="tag">' + safe(favourite.folder) + '</span></article>';
             }
+        }
         element("profile-grid").innerHTML = html || '<div class="empty"><p>No saved outfits in this folder.</p><a class="button" href="home.html">Discover outfits</a></div>';
-    } else {
+    }
+    else {
         element("profile-section-title").textContent = "Created outfits";
         renderCreatedOutfits("profile-grid");
     }
@@ -179,6 +186,7 @@ function unpublish(date) {
     saveData("calendar", calendarEntries);
     renderProfile();
 }
+
 function openProfileForm() {
     element("edit-name").value = profile.name;
     element("edit-bio").value = profile.bio;
@@ -202,7 +210,7 @@ function startProfile() {
             activeTab = button.dataset.tab;
             renderProfile();
         });
-        }
+    }
     element("profile-folder").addEventListener("change", renderProfile);
     element("private-profile").checked = profile.private;
     element("edit-avatar").addEventListener("change", function () {
@@ -218,7 +226,9 @@ function startProfile() {
         closeDialog("profile-dialog");
         renderProfile();
     });
+
     renderProfile();
 }
-//start the page
+
+// 4. START THIS PAGE
 startProfile();

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | Revive</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../styles/login.css">
+<script src="../js/login.js" defer></script>
+</head>
+<body>
+
+    <!-- Two columns: introduction on the left, form on the right. -->
+    <main class="login-container">
+
+        <section class="welcome-section">
+            <a class="brand" href="index.html">revive.</a>
+            <p class="tagline">REDISCOVER WHAT YOU OWN.</p>
+
+            <div class="welcome-text">
+                <h1>Give your wardrobe<br>a new life.</h1>
+                <p>Discover new ways to style the clothes you already own.</p>
+            </div>
+
+            <img class="welcome-image" src="images/outfit-4.jpg"
+                alt="A vintage cream blouse and burgundy skirt">
+        </section>
+
+        <section class="form-section">
+
+            <div class="form-content">
+                <h2 id="form-title">Welcome back</h2>
+                <p id="form-description">Log in to your Revive space.</p>
+
+                <!-- The same form is used for both login and sign up. -->
+                <form id="login-form" autocomplete="off">
+
+                    <div id="name-group" hidden>
+                        <label for="full-name">Name</label>
+                        <input type="text" id="full-name" placeholder="Your name">
+                    </div>
+
+                    <label for="email">Email address</label>
+                    <input type="email" id="email"
+                        placeholder="you@example.com" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                        placeholder="Enter a demo password" required minlength="6">
+
+                    <button class="main-button" id="submit-button" type="submit">
+                        Log in
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    <span id="switch-text">Don't have an account?</span>
+                    <button type="button" class="link-button" id="switch-button">
+                        Sign up
+                    </button>
+                </p>
+
+                <a class="guest-link" href="home.html">Continue as a guest &rarr;</a>
+
+                <p class="demo-note">Student prototype. Use a fictional email and
+                    password. No real account is created.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

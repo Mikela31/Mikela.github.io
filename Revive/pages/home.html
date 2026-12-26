@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover | Revive</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../styles/home.css">
+<script src="../js/home.js" defer></script>
+</head>
+<body data-page="index">
+    <!-- The same navigation appears on every page. -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a class="logo" href="home.html">revive<span>.</span><small>REDISCOVER WHAT YOU OWN.</small></a>
+            <nav aria-label="Main navigation">
+            <a href="home.html" >Home</a>
+            <a href="closet.html" >My Closet</a>
+            <a href="calendar.html" >Calendar</a>
+            <a href="profile.html" >My Profile</a>
+            </nav>
+            <a class="header-button" href="dressing.html">+ Create outfit</a>
+        </div>
+    </header>
+    <main>
+        
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">YOUR WARDROBE, REIMAGINED</p>
+        <h1>Rediscover<br>what you own<span>.</span></h1>
+        <p>A little inspiration goes a long way. Restyle your favourite pieces, plan outfits and give your wardrobe a new life.</p>
+        <div class="actions">
+            <a class="button" href="closet.html">Explore my closet</a>
+            <a class="text-link" href="dressing.html">Create an outfit</a>
+        </div>
+    </div>
+
+    <div class="hero-photo"><img src="Revive-draft/images/outfit-1.jpg" alt="Burgundy and cream vintage outfit">
+        <div class="photo-label">Wear it again. Wear it differently.</div>
+    </div>
+</section>
+
+<section class="section-heading discover-heading">
+    <div>
+        <p class="eyebrow">THE REVIVE COMMUNITY</p>
+        <h2>Discover outfits</h2>
+    </div>
+    <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search outfits or styles..." aria-label="Search outfits">
+    </label>
+</section>
+
+<div class="filters" aria-label="Filter by style">
+    <button class="filter active" data-style="All">For you</button>
+    <button class="filter" data-style="Casual">Casual</button>
+    <button class="filter" data-style="Vintage">Vintage</button>
+    <button class="filter" data-style="Streetwear">Streetwear</button>
+    <button class="filter" data-style="Classic">Classic</button>
+</div>
+
+<div id="feed" class="outfit-grid"></div>
+<dialog id="post-dialog">
+    <button class="close" onclick="closeDialog('post-dialog')" aria-label="Close"></button>
+
+<div id="post-detail"></div>
+</dialog>
+
+<dialog id="save-dialog">
+    <form id="save-form"><h2>Save outfit</h2><p>Choose an inspiration folder.</p>
+        <label>Folder<select id="save-folder">
+            <option>Inspiration</option>
+            <option>Everyday</option>
+            <option>Special occasions</option>
+        </select>
+    </label>
+        <div class="actions">
+            <button type="submit" class="button">Save outfit</button>
+            <button type="button" class="button secondary" onclick="closeDialog('save-dialog')">Cancel</button>
+        </div>
+    </form>
+</dialog>
+
+    </main>
+    <footer>
+        <a class="footer-logo" href="home.html">revive.</a>
+        <span>Rediscover what you own.</span>
+        <span>© Revive</span>
+    </footer>
+    <div id="message" role="status" aria-live="polite">
+
+    </div>
+</body>
+</html>

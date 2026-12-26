@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Revive</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../styles/profile.css">
+    <script src="../js/profile.js" defer></script>
+</head>
+<body data-page="profile">
+    <!-- The same navigation appears on every page. -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a class="logo" href="home.html">revive<span>.</span><small>REDISCOVER WHAT YOU OWN.</small></a>
+            <nav aria-label="Main navigation">
+            <a href="home.html" class="">Home</a>
+            <a href="closet.html" class="">My Closet</a>
+            <a href="calendar.html" class="">Calendar</a>
+            <a href="profile.html" class="current" aria-current="page">My Profile</a>
+            </nav>
+            <a class="header-button" href="dressing.html">+ Create outfit</a>
+        </div>
+    </header>
+    <main>
+        
+<section class="profile-banner">
+    <div class="profile-avatar" id="profile-avatar">M</div>
+    <div class="profile-info">
+        <p class="eyebrow">YOUR REVIVE SPACE</p>
+        <h1 id="profile-name">My profile</h1>
+        <p id="profile-bio"></p>
+        
+        <div id="profile-stats" class="muted"></div>
+    </div>
+    <div class="actions">
+        <button class="button" onclick="openProfileForm()">Edit profile</button>
+        <button class="button secondary" onclick="document.getElementById('settings-dialog').showModal()">Settings</button>
+    </div>
+</section>
+
+<div class="profile-tabs">
+    <button class="tab active" data-tab="posts">My posts</button>
+    <button class="tab" data-tab="saved">Saved outfits</button>
+    <button class="tab" data-tab="created">Created outfits</button>
+</div>
+
+<section>
+    <div class="section-heading">
+        <h2 id="profile-section-title">My posts</h2>
+        <select id="profile-folder" aria-label="Filter saved folders" hidden>
+            <option>All folders</option>
+            <option>Inspiration</option>
+            <option>Everyday</option>
+            <option>Special occasions</option>
+        </select>
+    </div>
+    <div id="profile-grid" class="outfit-grid"></div>
+</section>
+
+<dialog id="profile-dialog">
+    <button class="close" onclick="closeDialog('profile-dialog')" aria-label="Close"></button>
+    <form id="profile-form">
+        <h2>Edit profile</h2>
+        <label>Name<input id="edit-name" required></label>
+        <label>Bio<textarea id="edit-bio" rows="3"></textarea></label>
+        <label>Profile picture<input id="edit-avatar" type="file" accept="image/*"></label>
+        <button class="button" type="submit">Save profile</button>
+    </form>
+</dialog>
+
+<dialog id="settings-dialog">
+    <button class="close" onclick="closeDialog('settings-dialog')" aria-label="Close">
+
+    </button>
+    <h2>Settings</h2>
+    <p>This is a local student website demo. Your uploads, outfits and preferences are stored in this browser.</p>
+    <label class="check"><input type="checkbox" id="private-profile"> Private profile (hide my posts from Discover)</label>
+    <button class="button" onclick="saveSettings()">Save settings</button> 
+    <a class="button secondary" href="index.html">Back to login</a>
+</dialog>
+
+    </main>
+    <footer><a class="footer-logo" href="home.html">revive.</a>
+        <span>Rediscover what you own.</span><span>© Revive</span>
+    </footer>
+    <div id="message" role="status" aria-live="polite"></div>
+</body>
+</html>
