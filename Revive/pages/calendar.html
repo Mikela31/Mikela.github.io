@@ -6,7 +6,7 @@
     <title>Calendar | Revive</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="../styles/calendar.css">
-<script src="../jscalendar.js" defer></script>
+    <script src="../js/calendar.js" defer></script>
 </head>
 <body data-page="calendar">
     <!-- The same navigation appears on every page. -->
@@ -14,85 +14,92 @@
         <div class="nav-container">
             <a class="logo" href="home.html">revive<span>.</span><small>REDISCOVER WHAT YOU OWN.</small></a>
             <nav aria-label="Main navigation">
-            <a href="home.html" class="">Home</a>
-            <a href="closet.html" class="">My Closet</a>
-            <a href="calender.html" class="current" aria-current="page">Calendar</a>
-            <a href="profile.html" class="">My Profile</a>
+                <a href="home.html">Home</a>
+                <a href="closet.html">My Closet</a>
+                <a href="calender.html" class="current" aria-current="page">Calendar</a>
+                <a href="profile.html">My Profile</a>
             </nav>
             <a class="header-button" href="dressing.html">+ Create outfit</a>
         </div>
     </header>
     <main>
-        
-<section class="page-heading">
-    <div>
-        <p class="eyebrow">YOUR PERSONAL STYLE DIARY</p>
-        <h1>Outfit calendar</h1>
-        <p>Remember what you wore and plan what to wear next.</p>
-    </div>
-    <button class="button" onclick="openEntry()">+ Add outfit</button>
-</section>
+        <section class="page-heading">
+            <div>
+                <h1>Outfit calendar</h1>
+                <p>Remember what you wore and plan what to wear next.</p>
+            </div>
+            <button class="button" type="button" onclick="openEntry()">+ Add outfit</button>
+        </section>
 
-<div class="calendar-layout">
-<section class="panel calendar-panel">
-    <div class="calendar-toolbar">
-        <div class="actions">
-            <button class="round" onclick="changeMonth(-1)" aria-label="Previous period">
-            </button>
-            <h2 id="month-label">
-            </h2>
-            <button class="round" onclick="changeMonth(1)" aria-label="Next period">
-            </button>
+        <div class="calendar-layout">
+            <section class="panel calendar-panel" aria-label="Outfit calendar">
+                <div class="calendar-toolbar">
+                    <div class="actions">
+                        <button class="round" type="button" onclick="changeMonth(-1)" aria-label="Previous period"></button>
+                        <h2 id="month-label"></h2>
+                        <button class="round" type="button" onclick="changeMonth(1)" aria-label="Next period"></button>
+                    </div>
+
+                    <div class="filters">
+                        <button id="month-view" class="filter active" type="button" onclick="setView('month')" aria-pressed="true">Month</button>
+                        <button id="week-view" class="filter" type="button" onclick="setView('week')" aria-pressed="false">Week</button>
+                    </div>
+
+                </div>
+
+                <div class="weekdays">
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+                </div>
+
+                <div id="calendar-grid" class="calendar-grid"></div>
+            </section>
+
+            <aside class="panel diary-panel">
+                <p class="eyebrow">DAILY OUTFIT</p>
+                <h2 id="selected-date"></h2>
+                <div id="daily-outfit"></div>
+            </aside>
         </div>
-        
-        <div class="filters">
-            <button id="month-view" class="filter active" onclick="setView('month')">Month</button>
-            <button id="week-view" class="filter" onclick="setView('week')">Week</button>
-        </div>
-    </div>
 
-    <div class="weekdays">
-        <span>Mon</span>
-        <span>Tue</span>
-        <span>Wed</span>
-        <span>Thu</span>
-        <span>Fri</span>
-        <span>Sat</span>
-        <span>Sun</span>
-    </div>
-    <div id="calendar-grid" class="calendar-grid"></div>
+        <dialog id="entry-dialog">
+            <button type="button" class="close" onclick="closeDialog('entry-dialog')" aria-label="Close">
+            </button>
+            <form id="entry-form">
+                <h2 id="entry-title">Add daily outfit</h2>
+                <p id="entry-date"></p>
 
-</section>
-<aside class="panel diary-panel">
-    <p class="eyebrow">DAILY OUTFIT</p>
-    <h2 id="selected-date"></h2>
-    <div id="daily-outfit"></div>
-</aside>
-</div>
+                <label>Outfit name
+                    <input id="entry-name" placeholder="e.g. A day in Valletta" required>
+                </label>
 
-<dialog id="entry-dialog">
-    <button class="close" onclick="closeDialog('entry-dialog')" aria-label="Close"></button>
-    <form id="entry-form">
-        <h2>Add daily outfit</h2>
-        <p id="entry-date"></p>
-        <label>Outfit name<input id="entry-name" placeholder="e.g. A day in Valletta" required>
-        </label>
-    <label>Upload a photo<input id="entry-photo" type="file" accept="image/*"></label>
-    <label>Or choose a created outfit<select id="entry-created">
-        <option value="">Select an outfit</option>
-    </select>
-</label>
+                <label>Upload a photo
+                    <input id="entry-photo" type="file" accept="image/*">
+                </label>
 
-<div id="entry-preview" class="entry-preview"></div>
-<label class="check">
-    <input type="checkbox" id="entry-publish"> Publish to my profile</label>
-<div class="actions">
-    <button class="button" type="submit">Save to calendar</button>
-    <button class="button secondary" type="button" onclick="closeDialog('entry-dialog')">Cancel</button>
-</div>
-</form>
-</dialog>
+                <label>Or choose a created outfit
+                    <select id="entry-created">
+                        <option value="">Select an outfit</option>
+                    </select>
+                </label>
 
+                <div id="entry-preview" class="entry-preview"></div>
+                <label class="check">
+                    <input type="checkbox" id="entry-publish"> Publish to my profile
+                </label>
+                
+                <p id="entry-error" role="alert"></p>
+                <div class="actions">
+                    <button class="button" id="save-entry" type="submit">Save to calendar</button>
+                    <button class="button secondary" type="button" onclick="closeDialog('entry-dialog')">Cancel</button>
+                </div>
+            </form>
+        </dialog>
     </main>
     <footer>
         <a class="footer-logo" href="home.html">revive.</a>
