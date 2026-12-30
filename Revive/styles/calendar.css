@@ -15,9 +15,13 @@ h1, h2, h3 {
     color: #722B36;
     margin: 0;
 }
-h1 { 
-    font-size: 51px; 
-    line-height: 1.15; 
+h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 51px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #722B36;
+    margin: 0 0 10px;
 }
 h2 { 
     font-size: 26px;
@@ -46,43 +50,82 @@ button:disabled { opacity: 0.6;
 }
 
 /* 2. navigation */
-.site-header { 
-    background: #fffaf7; 
-    border-bottom: 1px solid #D8A7B1; 
+
+
+.site-header {
+    background: #fffaf3;
+    border-bottom: 1px solid #e4d7cc;
+    line-height: 1.6;
 }
+
 .nav-container {
-    width: 82%;
     max-width: 1440px;
     margin: auto;
-    min-height: 82px;
+    padding: 18px 48px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    align-items: center;
+    gap: 25px;
 }
-.logo, .footer-logo {
-    font: 700 34px "Playfair Display", Georgia, serif;
+
+.logo {
+    font-family: Georgia, serif;
+    font-weight: bold;
     color: #722B36;
+    font-size: 43px;
+    letter-spacing: -3px;
+    line-height: 0.9;
 }
+
 .logo small {
     display: block;
-    font: 600 8px "Montserrat", sans-serif;
-    letter-spacing: 1px;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-top: 9px;
 }
-nav { 
-    display: flex; 
-    gap: 22px; 
-    align-items: center; 
+
+nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
 }
-nav a { 
-    padding: 10px 0; 
-    font-weight: 500; 
+
+nav a {
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
 }
-nav a.current { 
-    color: #7B0D1E; 
-    border-bottom: 2px solid #7B0D1E; 
+
+nav a:hover, nav a.current {
+    color: #722B36;
+    border-bottom-color: #722B36;
 }
-.header-button, .button {
+
+.header-button {
+    display: inline-block;
+    background: #7B0D1E;
+    border: 1px solid #7B0D1E;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 19px;
+    text-align: center;
+}
+
+.header-button:hover {
+    background: #9F2042;
+    border-color: #9F2042;
+}
+
+/* Calendar buttons */
+
+.button {
     background: #7B0D1E;
     color: white;
     border: 0;
@@ -91,12 +134,20 @@ nav a.current {
     font-weight: 700;
     text-align: center;
 }
-.header-button:hover, .button:hover { 
-    background: #3D1308; 
+
+.button:hover {
+    background: #3D1308;
 }
-.button.secondary { 
-    background: #F8E5EE; 
-    color: #722B36; 
+
+.button.secondary {
+    background: #F8E5EE;
+    color: #722B36;
+}
+
+.footer-logo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    color: #722B36;
 }
 
 /* 3. Page layout */
@@ -112,11 +163,14 @@ main {
     justify-content: space-between;
     align-items: flex-end;
     gap: 20px;
-    margin-bottom: 34px;
+    margin: 10px 0 35px;
 }
-.page-heading p { 
-    margin-top: 10px; 
-    font-size: 16px; 
+
+.page-heading p {
+    color: #68615c;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
 }
 .calendar-layout {
     display: grid;

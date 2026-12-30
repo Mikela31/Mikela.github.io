@@ -118,7 +118,8 @@ function renderCreatedOutfits(target) {
     let html = "";
     for (let outfit of createdOutfits) {
         html += '<article class="outfit-card">' + photoMarkup(outfit.images, outfit.name) +
-            '<div class="card-info"><h3>' + safe(outfit.name) + '</h3><button class="text-link" onclick="removeCreated(' + outfit.id + ')">Delete</button></div></article>';
+            '<div class="card-info"><h3>' + safe(outfit.name) 
+            + '</h3><button class="text-link" onclick="removeCreated(' + outfit.id + ')">Delete</button></div></article>';
     }
     element(target).innerHTML = html || emptyMarkup("You have not created any outfits yet.");
 }
