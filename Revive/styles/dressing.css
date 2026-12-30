@@ -1,0 +1,540 @@
+/* REVIVE - DRESSING PAGE*/
+
+/* 1. MAIN COLOURS AND FONTS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #F4EDE2;
+    color: #292725;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #722B36;
+    margin: 0 0 10px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 51px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #777D5B;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+main {
+    max-width: 1320px;
+    margin: auto;
+    padding: 38px 48px 65px;
+    min-height: 75vh;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #722B36;
+    margin-bottom: 12px;
+}
+
+/* 2. NAVIGATION AND BUTTONS */
+
+.site-header {
+    background: #fffaf3;
+    border-bottom: 1px solid #e4d7cc;
+}
+
+.nav-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    color: #722B36;
+    font-size: 43px;
+    letter-spacing: -3px;
+    line-height: .9;
+}
+
+.logo small {
+    display: block;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-top: 9px;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+
+nav a:hover, nav a.current {
+    color: #722B36;
+    border-bottom-color: #722B36;
+}
+
+.button, .header-button {
+    display: inline-block;
+    background: #7B0D1E;
+    border: 1px solid #7B0D1E;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 19px;
+    text-align: center;
+}
+
+.button:hover, .header-button:hover {
+    background: #9F2042;
+    border-color: #9F2042;
+}
+
+.secondary {
+    background: transparent;
+    color: #722B36;
+    border-color: #722B36;
+}
+
+.secondary:hover {
+    background: #F8E5EE;
+    color: #722B36;
+}
+
+.text-link {
+    background: none;
+    border: none;
+    color: #722B36;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+/* 3. HxsOME AND DISCOVER */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.filter {
+    border: 1px solid #d7c6bb;
+    border-radius: 25px;
+    color: #53433c;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 18px;
+}
+
+.filter:hover {
+    background: #722B36;
+    color: white;
+    border-color: #722B36;
+}
+
+.outfit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 23px;
+}
+
+.outfit-card {
+    min-width: 0;
+}
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 3px 4px;
+}
+
+.card-info h3 {
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #292725;
+    margin: 0 0 4px;
+}
+
+/* 4. CLOSET AND DRESSING ROOM */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin: 10px 0 35px;
+}
+
+.page-heading p:last-child {
+    color: #68615c;
+    margin: 0;
+}
+
+.clothing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.clothing-card {
+    background: #fffaf3;
+    border: 1px solid #e4d7cc;
+    border-radius: 9px;
+    overflow: hidden;
+    padding-bottom: 12px;
+}
+
+.clothing-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #eaddce;
+}
+
+.clothing-info {
+    padding: 12px 12px 0;
+}
+
+.clothing-info h3 {
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #292725;
+    margin: 0 0 7px;
+}
+
+.clothing-info .actions {
+    margin-top: 12px;
+    gap: 16px;
+}
+
+.clothing-card .button {
+    width: 100%;
+    padding: 8px;
+}
+
+.panel {
+    background: #fffaf3;
+    border-radius: 10px;
+    border: 1px solid #e4d7cc;
+    padding: 24px;
+}
+
+.dressing-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.board-grid, .mini-outfit {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+}
+
+.board-grid {
+    min-height: 220px;
+    background: #efe3da;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.board-piece {
+    position: relative;
+    background: #f9f0e5;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.board-piece img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.board-piece button {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    border: 0;
+    background: #fffaf3;
+    color: #722B36;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+}
+
+.mini-outfit {
+    background: #eadcd1;
+    border-radius: 9px;
+    padding: 6px;
+    overflow: hidden;
+}
+
+.mini-outfit img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #f4ede2;
+    border-radius: 4px;
+}
+
+.saved-dressing {
+    margin-top: 40px;
+}
+
+.saved-dressing h2 {
+    margin-bottom: 22px;
+}
+
+.empty {
+    padding: 25px 13px;
+    text-align: center;
+    color: #72655f;
+    grid-column: 1 / -1;
+    align-self: center;
+}
+
+.empty h3 {
+    color: #722B36;
+}
+
+/* 7. FORMS, MESSAGES AND FOOTER */
+
+dialog {
+    background: #fffaf3;
+    color: #292725;
+    border: 1px solid #e4d7cc;
+    border-radius: 12px;
+    padding: 30px;
+    width: 480px;
+    max-width: calc(100% - 25px);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background: #29272588;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #d9c8bd;
+    border-radius: 6px;
+    padding: 10px;
+    background: #fffcf8;
+    color: #292725;
+    margin-top: 6px;
+}
+
+#message {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 90vw;
+    background: #3D1308;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    z-index: 20;
+}
+
+footer {
+    border-top: 1px solid #e4d7cc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 48px;
+    color: #68615c;
+    font-size: 12px;
+}
+
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #722B36;
+    letter-spacing: -1px;
+}
+
+/* 8. RESPONSIVE DESIGN - changes for smaller screens */
+
+@media (max-width: 950px) {
+    main {
+        padding: 28px 25px 45px;
+    }
+
+    .nav-container {
+        padding: 16px 25px;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .dressing-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .outfit-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 650px) {
+    main {
+        padding: 20px 15px 40px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        padding: 16px 12px 8px;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 17px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .section-heading, .page-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .outfit-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .clothing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    footer {
+        padding: 20px 15px;
+        flex-wrap: wrap;
+    }
+}
+
+.outfit-card > img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+}

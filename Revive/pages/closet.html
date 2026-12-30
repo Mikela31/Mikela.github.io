@@ -1,47 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Closet | Revive</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="../styles/closet.css">
 <script src="../js/closet.js" defer></script>
+
 </head>
+
 <body data-page="closet">
-    <!-- The same navigation appears on every page. -->
+
     <header class="site-header">
         <div class="nav-container">
-            <a class="logo" href="home.html">revive<span>.</span><small>REDISCOVER WHAT YOU OWN.</small></a>
+            <a class="logo" href="home.html">revive<span>.</span>
+                <small>REDISCOVER WHAT YOU OWN.</small>
+            </a>
+
             <nav aria-label="Main navigation">
             <a href="home.html" class="">Home</a>
             <a href="closet.html" class="current" aria-current="page">My Closet</a>
             <a href="calendar.html" class="">Calendar</a>
             <a href="profile.html" class="">My Profile</a>
             </nav>
+
             <a class="header-button" href="dressing.html">+ Create outfit</a>
         </div>
     </header>
+
     <main>
-        
-<section class="page-heading"><div><p class="eyebrow">MAKE THE MOST OF WHAT YOU OWN</p><h1>My closet</h1><p>Your digital wardrobe, all in one place.</p></div><div class="actions"><a class="button secondary" href="dressing.html">Dressing room</a><button class="button" onclick="openClothingForm()">+ Add clothing</button></div></section>
+    
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">MAKE THE MOST OF WHAT YOU OWN</p>
+        <h1>My closet</h1>
+        <p>Your digital wardrobe, all in one place.</p>
+    </div>
+    <div class="actions">
+        <a class="button secondary" href="dressing.html">Dressing room</a>
+        <button class="button" onclick="openClothingForm()">+ Add clothing</button>
+    </div>
+</section>
+
 <div class="closet-layout">
     <aside class="side-panel">
-        <h2>Categories</h2><div id="closet-filters" class="vertical-filters">
-            <button class="filter active" data-category="All">All clothing</button><button class="filter" data-category="Tops">Tops</button><button class="filter" data-category="Bottoms">Bottoms</button><button class="filter" data-category="Outerwear">Outerwear</button><button class="filter" data-category="Shoes">Shoes</button><button class="filter" data-category="Accessories">Accessories</button>
-        </div><div class="closet-note"><span class="star">✦</span><h3>New outfit, same wardrobe.</h3><p>Mix and match pieces you already have.</p><a class="text-link" href="dressing.html">Create an outfit &rarr;</a></div>
+        <h2>Categories</h2>
+        <div id="closet-filters" class="vertical-filters">
+            <button class="filter active" data-category="All">All clothing</button>
+            <button class="filter" data-category="Tops">Tops</button>
+            <button class="filter" data-category="Bottoms">Bottoms</button>
+            <button class="filter" data-category="Outerwear">Outerwear</button>
+            <button class="filter" data-category="Shoes">Shoes</button>
+            <button class="filter" data-category="Accessories">Accessories</button>
+        </div>
+
+        <div class="closet-note">
+            <span class="star">✦</span>
+            <h3>New outfit, same wardrobe.</h3>
+            <p>Mix and match pieces you already have.</p>
+            <a class="text-link" href="dressing.html">Create an outfit &rarr;</a>
+        </div>
+
     </aside>
-    <section><div class="section-heading"><h2>Clothing collection</h2><span id="closet-count" class="muted"></span></div><div id="closet-grid" class="clothing-grid"></div></section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Clothing collection</h2>
+            <span id="closet-count" class="muted"></span>
+        </div>
+        <div id="closet-grid" class="clothing-grid"></div>
+    </section>
 </div>
+
 <dialog id="clothing-dialog">
-    <button class="close" onclick="closeDialog('clothing-dialog')" aria-label="Close">×</button>
-    <form id="clothing-form"><h2 id="clothing-title">Add clothing</h2><label>Clothing name<input id="clothing-name" placeholder="e.g. Burgundy cardigan" required></label>
-    <label>Category<select id="clothing-category" required><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Shoes</option><option>Accessories</option></select></label>
-    <label>Clothing photo<input id="clothing-photo" type="file" accept="image/*"></label><img id="clothing-preview" class="upload-preview" alt="Clothing preview" hidden>
-    <div class="actions"><button class="button" type="submit">Save clothing</button><button class="button secondary" type="button" onclick="closeDialog('clothing-dialog')">Cancel</button></div></form>
+    <button class="close" onclick="closeDialog('clothing-dialog')" aria-label="Close"></button>
+    <form id="clothing-form">
+        <h2 id="clothing-title">Add clothing</h2>
+        <label>Clothing name<input id="clothing-name" placeholder="e.g. Burgundy cardigan" required></label>
+    <label>Category<select id="clothing-category" required>
+        <option>Tops</option>
+        <option>Bottoms</option>
+        <option>Outerwear</option>
+        <option>Shoes</option>
+        <option>Accessories</option>
+    </select>
+</label>
+    <label>Clothing photo<input id="clothing-photo" type="file" accept="image/*"></label>
+    <img id="clothing-preview" class="upload-preview" alt="Clothing preview" hidden>
+    <div class="actions">
+        <button class="button" type="submit">Save clothing</button>
+        <button class="button secondary" type="button" onclick="closeDialog('clothing-dialog')">Cancel</button>
+    </div>
+</form>
 </dialog>
+
+
     </main>
-    <footer><a class="footer-logo" href="home.html">revive.</a><span>Rediscover what you own.</span><span>© Revive</span></footer>
+
+    <footer>
+        <a class="footer-logo" href="home.html">revive.</a>
+        <span>Rediscover what you own.</span>
+        <span>© Revive</span>
+    </footer>
+
     <div id="message" role="status" aria-live="polite"></div>
 </body>
 </html>

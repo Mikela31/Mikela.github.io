@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dressing room | Revive</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../styles/dressing.css">
+<script src="../js/dressing.js" defer></script>
+
+</head>
+
+<body data-page="dressing">
+    <!-- The same navigation appears on every page. -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a class="logo" href="home.html">revive<span>.</span><small>REDISCOVER WHAT YOU OWN.</small></a>
+            <nav aria-label="Main navigation">
+            <a href="home.html" class="">Home</a>
+            <a href="closet.html" class="current" aria-current="page">My Closet</a>
+            <a href="calendar.html" class="">Calendar</a>
+            <a href="profile.html" class="">My Profile</a>
+            </nav>
+            <a class="header-button" href="dressing.html">+ Create outfit</a>
+        </div>
+    </header>
+
+    <main>
+    
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">THE DRESSING ROOM</p>
+        <h1>Create an outfit</h1>
+            <p>Select clothing from your closet to mix and match.</p>
+    </div>
+    <a class="button secondary" href="closet.html">&larr; My closet</a>
+</section>
+
+<div class="dressing-layout">
+
+    <section class="panel outfit-board">
+        <div class="section-heading">
+            <h2>Your outfit</h2>
+            <button class="text-link" onclick="resetOutfit()">Reset</button>
+        </div>
+        <div id="outfit-board" class="board-grid"></div>
+        <label>Outfit name<input id="outfit-name" placeholder="e.g. Coffee date"></label>
+        <div class="actions">
+            <button class="button" onclick="saveCreatedOutfit()">Save outfit</button>
+            <a href="calendar.html" class="text-link">Go to calendar &rarr;</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Choose your pieces</h2>
+            <a href="closet.html" class="text-link">+ Add clothing</a>
+        </div>
+        <div id="dressing-grid" class="clothing-grid"></div>
+    </section>
+
+</div>
+
+<section class="saved-dressing">
+    <h2>My created outfits</h2>
+    <div id="created-grid" class="outfit-grid"></div>
+</section>
+
+    </main>
+    <footer>
+        <a class="footer-logo" href="home.html">revive.</a>
+        <span>Rediscover what you own.</span>
+        <span>© Revive</span>
+    </footer>
+    <div id="message" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
