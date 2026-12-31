@@ -4,14 +4,14 @@
 // 1. SAMPLE DATA AND BROWSER STORAGE
 
 const examplePosts = [
-    { id: "p1", name: "Coffee date", author: "Sofia", style: "Vintage", images: ["images/outfit-1.jpg"] },
-    { id: "p2", name: "A touch of olive", author: "Emma", style: "Streetwear", images: ["images/outfit-2.jpg"] },
-    { id: "p3", name: "Chocolate layers", author: "Lily", style: "Classic", images: ["images/outfit-3.jpg"] },
-    { id: "p4", name: "Burgundy days", author: "Clara", style: "Vintage", images: ["images/outfit-4.jpg"] },
-    { id: "p5", name: "Slow Sunday", author: "Sofia", style: "Casual", images: ["images/outfit-5.jpg"] },
-    { id: "p6", name: "City essentials", author: "Emma", style: "Streetwear", images: ["images/outfit-6.jpg"] },
-    { id: "p7", name: "Soft pink & neutrals", author: "Clara", style: "Classic", images: ["images/outfit-7.jpg"] },
-    { id: "p8", name: "Autumn in the city", author: "Lily", style: "Casual", images: ["images/outfit-8.jpg"] }
+    { id: "p1", name: "Cuntyy", author: "Sofia", style: "Streetwear", images: ["../images/outfit-1.png"] },
+    { id: "p2", name: "Chocolate layers", author: "Emma", style: "Vintage", images: ["../images/outfit-3.jpeg"] },
+    { id: "p3", name: "A touch of Athens", author: "Lily", style: "Vintage", images: ["../images/outfit-4.png"] },
+    { id: "p4", name: "Pop of colours", author: "Clara", style: "Classic", images: ["../images/outfit-9.JPG"] },
+    { id: "p5", name: "Summer in the town", author: "Sofia", style: "Classic", images: ["../images/outfit-5.png"] },
+    { id: "p6", name: "Slow sundayy", author: "Emma", style: "Streetwear", images: ["../images/outfit-6.jpeg"] },
+    { id: "p7", name: "Baby blue & neutrals", author: "Clara", style: "Classic", images: ["../images/outfit-7.png"] },
+    { id: "p8", name: "City essentials", author: "Lily", style: "Casual", images: ["../images/outfit-8.jpeg"] }
 ];
 
 // localStorage saves information in the browser, even after refreshing.

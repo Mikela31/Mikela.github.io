@@ -4,10 +4,10 @@
 // 1. SAMPLE DATA AND BROWSER STORAGE
 
 const exampleClothes = [
-    { id: 1, name: "Burgundy knit", category: "Tops", image: "images/sweater.jpg" },
-    { id: 2, name: "Straight-leg jeans", category: "Bottoms", image: "images/jeans.jpg" },
-    { id: 3, name: "Leather shoulder bag", category: "Accessories", image: "images/bag.jpg" },
-    { id: 4, name: "Cream ballet flats", category: "Shoes", image: "images/shoes.jpg" }
+    { id: 1, name: "Burgundy knit", category: "Tops", image: "../images/sweater.jpg" },
+    { id: 2, name: "Straight-leg jeans", category: "Bottoms", image: "../images/jeans.jpg" },
+    { id: 3, name: "Leather shoulder bag", category: "Accessories", image: "../images/bag.jpg" },
+    { id: 4, name: "Cream ballet flats", category: "Shoes", image: "../images/shoes.jpg" }
 ];
 
 // localStorage saves information in the browser, even after refreshing.

@@ -4,14 +4,14 @@
 // 1. SAMPLE DATA AND BROWSER STORAGE
 
 const examplePosts = [
-    { id: "p1", name: "Coffee date", author: "Sofia", style: "Vintage", images: ["images/outfit-1.jpg"] },
-    { id: "p2", name: "A touch of olive", author: "Emma", style: "Streetwear", images: ["images/outfit-2.jpg"] },
-    { id: "p3", name: "Chocolate layers", author: "Lily", style: "Classic", images: ["images/outfit-3.jpg"] },
-    { id: "p4", name: "Burgundy days", author: "Clara", style: "Vintage", images: ["images/outfit-4.jpg"] },
-    { id: "p5", name: "Slow Sunday", author: "Sofia", style: "Casual", images: ["images/outfit-5.jpg"] },
-    { id: "p6", name: "City essentials", author: "Emma", style: "Streetwear", images: ["images/outfit-6.jpg"] },
-    { id: "p7", name: "Soft pink & neutrals", author: "Clara", style: "Classic", images: ["images/outfit-7.jpg"] },
-    { id: "p8", name: "Autumn in the city", author: "Lily", style: "Casual", images: ["images/outfit-8.jpg"] }
+    { id: "p1", name: "Cuntyy", author: "Sofia", style: "Streetwear", images: ["../images/outfit-1.png"] },
+    { id: "p2", name: "Chocolate layers", author: "Emma", style: "Vintage", images: ["../images/outfit-3.jpeg"] },
+    { id: "p3", name: "A touch of Athens", author: "Lily", style: "Vintage", images: ["../images/outfit-4.png"] },
+    { id: "p4", name: "Pop of colours", author: "Clara", style: "Classic", images: ["../images/outfit-9.JPG"] },
+    { id: "p5", name: "Summer in the town", author: "Sofia", style: "Classic", images: ["../images/outfit-5.png"] },
+    { id: "p6", name: "Slow sundayy", author: "Emma", style: "Streetwear", images: ["../images/outfit-6.jpeg"] },
+    { id: "p7", name: "Baby blue & neutrals", author: "Clara", style: "Classic", images: ["../images/outfit-7.png"] },
+    { id: "p8", name: "City essentials", author: "Lily", style: "Casual", images: ["../images/outfit-8.jpeg"] }
 ];
 
 // localStorage saves information in the browser, even after refreshing.
@@ -131,6 +131,13 @@ function removeCreated(id) {
         renderProfile();
     }
 }
+function safe(value) {
+    const div = document.createElement("div");
+    div.textContent = value;
+    return div.innerHTML
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
 
 // 3. MY PROFILE
 
@@ -138,39 +145,116 @@ let activeTab = "posts";
 let newAvatar = "";
 
 function renderProfile() {
+
     element("profile-name").textContent = profile.name;
     element("profile-bio").textContent = profile.bio;
 
-    element("profile-avatar").textContent = profile.name.charAt(0).toUpperCase();
+    element("profile-avatar").textContent =
+        profile.name.charAt(0).toUpperCase();
 
-    if (profile.avatar) element("profile-avatar").innerHTML = '<img src="' + profile.avatar + '" alt="Profile photo">';
-    const published = calendarEntries.filter(function (entry) { return entry.published; });
+    if (profile.avatar) {
+        element("profile-avatar").innerHTML =
+            '<img src="' + profile.avatar + '" alt="Profile photo">';
+    }
 
-    element("profile-stats").textContent = published.length + " posts · " + favourites.length + " saved · " + createdOutfits.length + " created";
+    // Get the published outfits from the calendar.
+    const published = calendarEntries.filter(function (entry) {
+        return entry.published;
+    });
+
+    // Update the profile statistics.
+    element("profile-stats").textContent =
+        published.length + " posts · " +
+        favourites.length + " saved · " +
+        createdOutfits.length + " created";
+
     element("profile-folder").hidden = activeTab !== "saved";
+
     let html = "";
 
+    // MY POSTS
     if (activeTab === "posts") {
+
         element("profile-section-title").textContent = "My posts";
 
         for (let entry of published) {
-            html += '<article class="outfit-card">' + photoMarkup(entry.images, entry.name) + '<div class="card-info"><h3>' + safe(entry.name) + '</h3><button class="text-link" onclick="unpublish(\'' + entry.date + '\')">Unpublish</button></div></article>';
+            html += `
+                <article class="outfit-card">
+
+                    ${photoMarkup(entry.images, entry.name)}
+
+                    <div class="card-info">
+                        <h3>${safe(entry.name)}</h3>
+
+                        <button class="text-link"
+                            onclick="unpublish('${entry.date}')">
+                            Unpublish
+                        </button>
+                    </div>
+
+                </article>
+            `;
         }
-        element("profile-grid").innerHTML = html || '<div class="empty"><h3>No published outfits yet</h3><p>Share a daily outfit from your calendar.</p><a class="button" href="calendar.html">Open calendar</a></div>';
-    } 
-    else if (activeTab === "saved") {
+
+        element("profile-grid").innerHTML = html ||
+            '<div class="empty">' +
+            '<h3>No published outfits yet</h3>' +
+            '<p>Share a daily outfit from your calendar.</p>' +
+            '<a class="button" href="calendar.html">Open calendar</a>' +
+            '</div>';
+
+        return;
+    }
+
+    // SAVED OUTFITS
+    if (activeTab === "saved") {
+
         element("profile-section-title").textContent = "Saved outfits";
+
         const folder = element("profile-folder").value;
+
         for (let favourite of favourites) {
+
             const post = findPost(favourite.id);
-            if (post && (folder === "All folders" || folder === favourite.folder)) {
-                html += '<article class="outfit-card">' + photoMarkup(post.images, post.name) + '<div class="card-info"><h3>' + safe(post.name) + '</h3><button class="text-link" onclick="removeFavourite(\'' + post.id + '\')">Remove</button></div><span class="tag">' + safe(favourite.folder) + '</span></article>';
+
+            if (post && (folder === "All folders" ||
+                folder === favourite.folder)) {
+
+                html += `
+                    <article class="outfit-card">
+
+                        ${photoMarkup(post.images, post.name)}
+
+                        <div class="card-info">
+                            <h3>${safe(post.name)}</h3>
+
+                            <button class="text-link"
+                                onclick="removeFavourite('${post.id}')">
+                                Remove
+                            </button>
+                        </div>
+
+                        <span class="tag">${safe(favourite.folder)}</span>
+
+                    </article>
+                `;
             }
         }
-        element("profile-grid").innerHTML = html || '<div class="empty"><p>No saved outfits in this folder.</p><a class="button" href="home.html">Discover outfits</a></div>';
+
+        element("profile-grid").innerHTML = html ||
+            '<div class="empty">' +
+            '<p>No saved outfits in this folder.</p>' +
+            '<a class="button" href="home.html">Discover outfits</a>' +
+            '</div>';
+
+        return;
     }
-    else {
+
+    // CREATED OUTFITS
+    if (activeTab === "created") {
+
         element("profile-section-title").textContent = "Created outfits";
+
         renderCreatedOutfits("profile-grid");
     }
 }
@@ -233,3 +317,4 @@ function startProfile() {
 
 // 4. START THIS PAGE
 startProfile();
+

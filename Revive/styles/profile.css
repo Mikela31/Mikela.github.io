@@ -363,6 +363,17 @@ nav a:hover, nav a.current {
     border-bottom-color: #722B36;
 }
 
+.outfit-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.outfit-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
 /* 6. FORMS, MESSAGES AND FOOTER */
 
 dialog {
